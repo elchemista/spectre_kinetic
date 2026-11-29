@@ -28,7 +28,7 @@ defmodule Spectre.Kinetic do
 
   alias Spectre.Kinetic.{Extension, Planner, ServerTool}
 
-  @version "0.2.0"
+  @version "0.2.1"
   @spectre_extension Module.concat(["Spectre", "Extension"])
   @spectre_integration Module.concat(["Spectre", "Integration"])
 

@@ -8,10 +8,10 @@ Applications can also install the optional adapter in Spectre core 0.5.
 
 ## Standalone installation
 
-Add Kinetic from the GitHub branch `0.2.0` to your dependencies.
+Add Kinetic from the GitHub tag `0.2.1` to your dependencies.
 
 ```elixir
-{:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "main"}
+{:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.1"}
 ```
 
 Parse Action Language directly from your application.
@@ -34,7 +34,7 @@ Add Spectre Core from Hex and Kinetic from GitHub to an AgentServer application.
 defp deps do
   [
     {:spectre, "~> 0.5.0"},
-    {:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "main"}
+    {:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.1"}
   ]
 end
 ```
@@ -85,7 +85,7 @@ Use `:read` for reads, `:write` for changes such as sending an email and
 For example, with `mode: :write, modes: [lookup_contact: :read]`, a
 `lookup_contact/1` action would be classified as a read and the rest as writes.
 `mode: :closed_moves` is accepted for compatibility with older examples.
-In 0.2.0 it has the same effect as leaving `mode:` unset. GAM permissions and
+In 0.2.1 it has the same effect as leaving `mode:` unset. GAM permissions and
 confirmation rules are set separately by the host.
 
 ### Generate, prepare and propose

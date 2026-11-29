@@ -2,9 +2,9 @@
 
 All notable changes to Spectre Kinetic are documented in this file.
 
-## 0.2.0 — Unreleased
+## 0.2.1 — 2026-11-29
 
-- Install this release from the `main` GitHub branch.
+- Install this release from the `0.2.1` GitHub tag.
 - Register the Kinetic planner service and the `{:kinetic, :interpret}` tool
   through `Spectre.Integration` on Spectre 0.5. The existing `kinetic/3`
   helper calls the same tool.
