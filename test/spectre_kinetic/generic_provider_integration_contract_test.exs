@@ -63,9 +63,10 @@ end
 defmodule SpectreKinetic.GenericProviderIntegrationContractTest do
   use ExUnit.Case, async: false
 
+  alias Spectre.Action
+  alias Spectre.Action.Provider, as: ActionProvider
   alias Spectre.Action.Provider.Mount
   alias Spectre.ActionConfig
-  alias Spectre.ActionDispatcher
   alias Spectre.ActionPlanner
   alias Spectre.Context
   alias Spectre.Effect
@@ -78,7 +79,7 @@ defmodule SpectreKinetic.GenericProviderIntegrationContractTest do
   @example ~s(OPEN ISSUE WITH: TITLE="Parser bug")
   @alias_example ~s(OPEN ISSUE WITH: SUBJECT="Parser bug")
 
-  test "Kinetic plans and core dispatches an unrelated generic provider" do
+  test "Kinetic plans against a generic provider and its action schema" do
     context = %Context{agent: Agent, input: Input.new(""), state: %State{}}
 
     assert [
@@ -112,7 +113,7 @@ defmodule SpectreKinetic.GenericProviderIntegrationContractTest do
               opened_issue: "Parser bug",
               provider_id: {:remote, :issues},
               namespace: :integration
-            }} = ActionDispatcher.dispatch(effect, context)
+            }} = execute(effect, context)
   end
 
   test "metadata aliases map foreign slots onto the canonical schema argument" do
@@ -127,6 +128,11 @@ defmodule SpectreKinetic.GenericProviderIntegrationContractTest do
     assert {:ok, %Effect{name: :open_issue, args: %{"title" => "Parser bug"}} = effect} =
              ActionPlanner.plan(@alias_example, context, planner_opts)
 
-    assert {:ok, %{opened_issue: "Parser bug"}} = ActionDispatcher.dispatch(effect, context)
+    assert {:ok, %{opened_issue: "Parser bug"}} = execute(effect, context)
+  end
+
+  defp execute(effect, context) do
+    {:ok, mount} = ActionConfig.provider(context.agent, Effect.via(effect))
+    ActionProvider.execute(mount, Action.from_effect(effect), context)
   end
 end

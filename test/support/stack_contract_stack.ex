@@ -15,15 +15,6 @@ defmodule SpectreKinetic.StackContractActions do
   end
 end
 
-defmodule SpectreKinetic.StackContractModel do
-  @moduledoc false
-
-  def complete(_prompt, opts) do
-    if pid = Keyword.get(opts, :test_pid), do: send(pid, :kinetic_model_called)
-    {:ok, ~s(Planning complete.\n<al>PING TARGET="stack"</al>)}
-  end
-end
-
 defmodule SpectreKinetic.StackContractStack do
   @moduledoc false
 

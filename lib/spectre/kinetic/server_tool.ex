@@ -1,6 +1,6 @@
 defmodule Spectre.Kinetic.ServerTool do
   @moduledoc """
-  Stack tool adapter for consolidated model responses in Spectre 0.4.1.
+  Stack tool adapter for consolidated model responses in Spectre 0.5.
 
   The core generates `kinetic/3` from the installation. This adapter only
   prepares candidates; it never executes actions or grants authority.

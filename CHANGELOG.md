@@ -4,9 +4,9 @@ All notable changes to Spectre Kinetic are documented in this file.
 
 ## 0.2.0 — Unreleased
 
-- Install this release from the `0.2.0` GitHub branch.
+- Install this release from the `main` GitHub branch.
 - Register the Kinetic planner service and the `{:kinetic, :interpret}` tool
-  through `Spectre.Integration` on Spectre 0.4.1. The existing `kinetic/3`
+  through `Spectre.Integration` on Spectre 0.5. The existing `kinetic/3`
   helper calls the same tool.
 - Install the Spectre adapter through the Stack. Move any Agent-local
   `use Spectre.Kinetic` options to `install Spectre.Kinetic` in the Stack.

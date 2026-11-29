@@ -1,6 +1,6 @@
 defmodule Spectre.Kinetic do
   @moduledoc """
-  Stack integration for Action Language interpretation in Spectre core 0.4.1.
+  Stack integration for Action Language interpretation in Spectre core 0.5.
 
   Install this package in a `Spectre.Stack`, select that Stack on the Agent,
   and declare `use Spectre.Server, tools: MyApp.AI` on its Server. The
@@ -39,7 +39,7 @@ defmodule Spectre.Kinetic do
       module: __MODULE__,
       version: @version,
       contract: 1,
-      spectre: "~> 0.4.1",
+      spectre: "~> 0.5.0",
       provides: [{:service, :kinetic}],
       agent_extensions: [Extension],
       dsl: __MODULE__,
@@ -53,7 +53,7 @@ defmodule Spectre.Kinetic do
         }
 
   @doc """
-  Declares the planner service and cognitive interpretation tool for Spectre 0.4.1.
+  Declares the planner service and cognitive interpretation tool for Spectre 0.5.
 
   The Stack passes the compiled installation configuration. In a standalone
   application Spectre can be omitted and planning is available through

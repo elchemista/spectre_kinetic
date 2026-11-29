@@ -87,7 +87,7 @@ defmodule Spectre.Kinetic.ServerToolTest do
     assert is_binary(effect.schema_hash)
     assert String.starts_with?(effect.contract_ref, "spectre:effect:")
 
-    assert {:ok, scoped} = Effect.resolve(Agent, {{:skill, :tools}, :kinetic, :ping})
+    assert {:ok, scoped} = Effect.resolve(Agent, {{:activity_mount, :tools}, :kinetic, :ping})
     assert scoped.contract_ref == effect.contract_ref
 
     context = %{agent: Agent, command_id: "act:ping", identity: %{subject: "alice"}}

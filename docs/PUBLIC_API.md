@@ -2,7 +2,7 @@
 
 This file is the normative public API manifest for Spectre Kinetic `0.2.0`.
 The planning toolkit runs standalone. The optional adapter implements Stack
-contract 1 and targets Spectre core `~> 0.4.1`. Compatibility guarantees apply only to the
+contract 1 and targets Spectre core `~> 0.5.0`. Compatibility guarantees apply only to the
 modules and callables listed below. Any module, function, macro, or callback
 not listed here is an implementation detail even when it is exported or
 visible in generated docs.
@@ -110,7 +110,7 @@ type, and struct contract.
 - `SpectreKinetic.Tool.Extractor`
   - functions: `extract_app/1`, `extract_module/1`, `extract_modules/1`
 
-## Core 0.4 Server tools
+## Core 0.5 Server tools
 
 The Stack Installable `integration/1` binding and generated Server helpers are
 documented in the [migration guide](MIGRATING_TO_SPECTRE_0_4.md). Native direct

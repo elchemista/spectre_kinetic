@@ -2,7 +2,7 @@
 
 Kinetic parses Action Language and prepares structured action proposals.
 Its standalone runtime handles registries, retrieval and classifier pipelines.
-Applications can also install the optional adapter in Spectre core 0.4.1.
+Applications can also install the optional adapter in Spectre core 0.5.
 
 [Standalone guide](docs/STANDALONE.md) · [Documentation index](docs/INDEX.md)
 
@@ -11,7 +11,7 @@ Applications can also install the optional adapter in Spectre core 0.4.1.
 Add Kinetic from the GitHub branch `0.2.0` to your dependencies.
 
 ```elixir
-{:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "0.2.0"}
+{:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "main"}
 ```
 
 Parse Action Language directly from your application.
@@ -33,8 +33,8 @@ Add Spectre Core from Hex and Kinetic from GitHub to an AgentServer application.
 ```elixir
 defp deps do
   [
-    {:spectre, "~> 0.4.1"},
-    {:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "0.2.0"}
+    {:spectre, "~> 0.5.0"},
+    {:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "main"}
   ]
 end
 ```
@@ -162,7 +162,7 @@ At Server startup, enable that operation and require human confirmation.
 The `consumer:` receives the presentation and the result. It shows the
 recipient and body, then submits the user's decision. After approval, the
 registered action returns a simulated receipt. Use the same policy mechanism
-for your application's mail executor. [Managed GAM](https://github.com/elchemista/spectre/blob/0.4.1/docs/MANAGED_GAM.md).
+for your application's mail executor. [Managed GAM](https://github.com/elchemista/spectre/blob/0.5.0/docs/MANAGED_GAM.md).
 
 Pass the full generated response to Kinetic. Its `model_output` holds the
 Action Language. To call the same binding by scope, use
@@ -193,11 +193,11 @@ repeatable. The later governed effect has its own reconciliation lifecycle.
 
 ## Runtime and examples
 
-The generated `kinetic` helper also works in [Skill Server callbacks](https://github.com/elchemista/spectre/blob/0.4.1/docs/SKILLS.md).
-Skills share the root's GAM Domain; enable governed operations on the root and
+The generated `kinetic` helper also works in [Activity callbacks](https://github.com/elchemista/spectre/blob/0.5.0/docs/ACTIVITY_MOUNTS.md).
+Mounted Activities share the root's GAM Domain; enable governed operations on the root and
 allow them in the mount's `governed:` references. The
-[core tool guide](https://github.com/elchemista/spectre/blob/0.4.1/docs/STACK_TOOLS.md) covers scheduling and recovery.
-[Managed GAM](https://github.com/elchemista/spectre/blob/0.4.1/docs/MANAGED_GAM.md) covers consent and registered execution.
+[core tool guide](https://github.com/elchemista/spectre/blob/0.5.0/docs/STACK_TOOLS.md) covers scheduling and recovery.
+[Managed GAM](https://github.com/elchemista/spectre/blob/0.5.0/docs/MANAGED_GAM.md) covers consent and registered execution.
 
 See the [LiveView demo](https://github.com/elchemista/demo_spectre) for an application,
 the [Spectre guides](https://spectre.guide) for articles, and the
