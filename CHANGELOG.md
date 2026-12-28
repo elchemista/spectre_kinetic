@@ -2,6 +2,14 @@
 
 All notable changes to Spectre Kinetic are documented in this file.
 
+## 0.2.2 — Unreleased
+
+- Add `Spectre.Kinetic.Navigation.decode/1` for `ENTER FLOW`, `RESUME FLOW`
+  and `LEAVE FLOW`. Reject mixed controls and actions before any planning.
+- Use `navigation: Spectre.Kinetic.Navigation` with Spectre 0.5.4. The
+  existing Stack adapter still supports `~> 0.5.0` and the standalone
+  library still works without Spectre.
+
 ## 0.2.1 — 2026-11-29
 
 - Install this release from the `0.2.1` GitHub tag.

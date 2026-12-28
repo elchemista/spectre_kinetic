@@ -20,11 +20,12 @@ defmodule SpectreKinetic.StackContractTest do
   alias SpectreKinetic.StackContractStack
 
   test "publishes the versioned decision-interpreter manifest" do
-    assert SpectreKinetic.version() == "0.2.1"
+    assert SpectreKinetic.version() == "0.2.2"
     assert {:ok, package} = V1.verify_installable(Spectre.Kinetic)
     assert package.id == :kinetic
-    assert package.version == "0.2.1"
+    assert package.version == "0.2.2"
     assert package.spectre == "~> 0.5.0"
+    assert Version.match?(Spectre.version(), package.spectre)
     assert package.provides == [{:service, :kinetic}]
     assert package.operations == []
     assert package.actions == []

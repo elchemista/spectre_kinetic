@@ -21,6 +21,10 @@ defmodule Spectre.Kinetic do
   to set a default effect classification and `modes:` to override individual
   actions.
 
+  For conversational flow navigation with Spectre 0.5.4, pass
+  `navigation: Spectre.Kinetic.Navigation` directly to Server generation.
+  This decoder works independently of the installed planner.
+
   Use `SpectreKinetic` to parse and plan independently. See the
   [Governed Act Model](https://spectre.guide/en/governed-act-model) for the
   host authority and evidence boundary.
@@ -28,7 +32,7 @@ defmodule Spectre.Kinetic do
 
   alias Spectre.Kinetic.{Extension, Planner, ServerTool}
 
-  @version "0.2.1"
+  @version "0.2.2"
   @spectre_extension Module.concat(["Spectre", "Extension"])
   @spectre_integration Module.concat(["Spectre", "Integration"])
 

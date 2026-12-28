@@ -4,7 +4,7 @@ This guide documents direct library APIs. Calls here execute in the caller's
 application. Add Kinetic from GitHub to use these APIs on their own.
 
 ```elixir
-{:spectre_kinetic, github: "elchemista/spectre_kinetic", branch: "0.2.0"}
+{:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.1"}
 ```
 
 To use AgentServer and GAM, follow the
