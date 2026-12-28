@@ -25,6 +25,7 @@ defmodule SpectreKinetic.StackContractTest do
     assert package.id == :kinetic
     assert package.version == "0.2.2"
     assert package.spectre == "~> 0.5.0"
+    assert Version.match?(Spectre.version(), package.spectre)
     assert package.provides == [{:service, :kinetic}]
     assert package.operations == []
     assert package.actions == []

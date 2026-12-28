@@ -7,8 +7,8 @@ Applications can also install the optional adapter in Spectre core 0.5.
 [Standalone guide](docs/STANDALONE.md) · [Documentation index](docs/INDEX.md)
 
 For the [navigation decoder in 0.2.2](#conversational-flow-navigation), use
-the local Spectre 0.5.4 and Kinetic 0.2.2 checkouts while these releases
-are in development. The installation examples below use the 0.2.1 tag.
+Spectre 0.5.4 from Hex and the Kinetic 0.2.2 checkout. The installation
+examples below use the Kinetic 0.2.1 tag.
 
 ## Standalone installation
 
@@ -37,15 +37,14 @@ Add Spectre Core from Hex and Kinetic from GitHub to an AgentServer application.
 ```elixir
 defp deps do
   [
-    {:spectre, "~> 0.5.0"},
+    {:spectre, "~> 0.5.4"},
     {:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.1"}
   ]
 end
 ```
 
-For sibling checkouts, replace these with `path: "../spectre"` and
-`path: "../spectre_kinetic"` dependencies. Package integration tests use
-`SPECTRE_PATH=../spectre mix test`.
+Run `MIX_ENV=test mix deps.get --check-locked` and `mix test` to test against
+Spectre 0.5.4 from Hex. Set `SPECTRE_PATH=../spectre` only to test a sibling checkout.
 
 ### Register actions in the Stack
 
@@ -235,8 +234,8 @@ prompt. A normal reply takes one generation.
 
 Navigation never creates an action proposal. Use separate generations for
 action proposals and submit them through GAM as shown above. Run
-`SPECTRE_PATH=../spectre mix test test/spectre_kinetic/navigation_test.exs`
-with Spectre 0.5.4 to exercise the full Server integration.
+`mix test test/spectre_kinetic/navigation_test.exs` to exercise the full
+Server integration with the locked Hex package.
 
 ## Result and recovery contract
 
