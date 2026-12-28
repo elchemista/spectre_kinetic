@@ -6,6 +6,10 @@ Applications can also install the optional adapter in Spectre core 0.5.
 
 [Standalone guide](docs/STANDALONE.md) · [Documentation index](docs/INDEX.md)
 
+For the [navigation decoder in 0.2.2](#conversational-flow-navigation), use
+the local Spectre 0.5.4 and Kinetic 0.2.2 checkouts while these releases
+are in development. The installation examples below use the 0.2.1 tag.
+
 ## Standalone installation
 
 Add Kinetic from the GitHub tag `0.2.1` to your dependencies.
@@ -168,6 +172,71 @@ Pass the full generated response to Kinetic. Its `model_output` holds the
 Action Language. To call the same binding by scope, use
 `call_tool(ctx, {:kinetic, :interpret}, response, on_result: :prepared)`.
 If the Stack installation uses `as:`, use that installation ID in the tuple.
+
+## Conversational flow navigation
+
+With Kinetic 0.2.2 and Spectre 0.5.4, a model can change topics during
+generation. For an application beside the two repositories, use these
+dependencies in `mix.exs`.
+
+```elixir
+{:spectre, path: "../spectre"},
+{:spectre_kinetic, path: "../spectre_kinetic"}
+```
+
+Declare eligible destinations in the Agent. A push temporarily suspends
+the current topic, so a question about pets can interrupt a booking.
+
+```elixir
+flow :booking, navigation: [description: "Reservations", prompt: :booking] do
+  on :availability
+end
+
+flow :policies, navigation: [description: "Pets on board", prompt: :policies, mode: :push] do
+  on :pets
+end
+```
+
+Select the decoder explicitly in the Server. You can use it without installing
+a planner. The callback decides whether to request the move. Spectre validates
+the destination and delivers the result with the updated context.
+
+```elixir
+def handle_flow(:unmatched, _, ctx), do: chat(ctx)
+
+defp chat(ctx) do
+  generate(ctx, ctx.navigation.prompt, navigation: Spectre.Kinetic.Navigation, on_result: :chat)
+end
+
+def handle_result(:chat, {:navigate, move}, ctx), do: navigate(ctx, move)
+def handle_result(:navigate, {:navigated, _}, ctx), do: chat(ctx)
+def handle_result(:chat, {:error, _}, ctx), do: respond(ctx, "Could you rephrase that?")
+def handle_result(:navigate, {:error, _}, ctx), do: respond(ctx, "Which topic do you mean?")
+def handle_result(tag, result, ctx), do: super(tag, result, ctx)
+```
+
+Include the following instructions in the `chat`, `booking` and `policies`
+text prompts alongside each topic's own guidance.
+
+```heex
+<%= JSON.encode!(@navigation) %>
+If a topic change is necessary, output only ENTER FLOW <id> from choices,
+RESUME FLOW <id> from suspended, or LEAVE FLOW to return one level.
+If both lists are empty, answer directly. Never combine a move with prose or an action.
+User message: <%= Spectre.Prompt.data(@input.text) %>
+```
+
+The decoder accepts one bare command such as `ENTER FLOW booking` or one
+Action Language entry such as `<al>RESUME FLOW booking</al>`. IDs are
+case-sensitive. Mixed output returns `{:error, :invalid_flow_control}`.
+Spectre hides stream previews and limits navigation to one move per turn.
+This example calls the model again after a move to answer with the new
+prompt. A normal reply takes one generation.
+
+Navigation never creates an action proposal. Use separate generations for
+action proposals and submit them through GAM as shown above. Run
+`SPECTRE_PATH=../spectre mix test test/spectre_kinetic/navigation_test.exs`
+with Spectre 0.5.4 to exercise the full Server integration.
 
 ## Result and recovery contract
 

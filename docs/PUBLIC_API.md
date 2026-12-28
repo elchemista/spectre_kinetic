@@ -1,6 +1,6 @@
-# Spectre Kinetic public API — 0.2.0
+# Spectre Kinetic public API — 0.2.2
 
-This file is the normative public API manifest for Spectre Kinetic `0.2.0`.
+This file is the normative public API manifest for Spectre Kinetic `0.2.2`.
 The planning toolkit runs standalone. The optional adapter implements Stack
 contract 1 and targets Spectre core `~> 0.5.0`. Compatibility guarantees apply only to the
 modules and callables listed below. Any module, function, macro, or callback
@@ -23,6 +23,8 @@ type, and struct contract.
 - `Spectre.Kinetic`
   - functions: `integration/1`, `config/1`
 - `Spectre.Kinetic.Actions`
+- `Spectre.Kinetic.Navigation`
+  - functions: `decode/1`
 - `Spectre.Kinetic.Planner`
 - `SpectreKinetic`
   - functions: `action_count/1`, `action_definitions/1`, `add_action/2`, `al_prompt/0`, `al_prompt/1`, `al_prompt!/0`, `al_prompt!/1`, `child_spec/1`, `close_runtime/1`, `delete_action/2`, `dictionary/0`, `dictionary/1`, `dictionary!/0`, `dictionary!/1`, `dictionary_text/0`, `dictionary_text/1`, `dictionary_text!/0`, `dictionary_text!/1`, `extract_al/1`, `extract_al_scan/1`, `load_runtime/0`, `load_runtime/1`, `load_runtime!/0`, `load_runtime!/1`, `normalize_al/1`, `parse_al/1`, `plan/2`, `plan/3`, `plan_chain/2`, `plan_chain/3`, `plan_json/2`, `plan_request/2`, `reload_registry/2`, `render_al_prompt/1`, `render_al_prompt/2`, `start_link/0`, `start_link/1`, `validate_al/1`, `version/0`
