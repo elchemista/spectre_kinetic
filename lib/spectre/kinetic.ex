@@ -34,7 +34,6 @@ defmodule Spectre.Kinetic do
 
   @version "0.2.2"
   @spectre_extension Module.concat(["Spectre", "Extension"])
-  @spectre_integration Module.concat(["Spectre", "Integration"])
 
   @doc false
   def manifest do
@@ -75,17 +74,11 @@ defmodule Spectre.Kinetic do
       max_bytes: 1_048_576
     ]
 
-    integration = apply(@spectre_integration, :new, [])
+    integration = Module.concat(["Spectre", "Integration"])
 
-    integration =
-      apply(@spectre_integration, :service, [
-        integration,
-        Spectre.Action.Planner,
-        Planner,
-        planner_options
-      ])
-
-    apply(@spectre_integration, :tool, [integration, :interpret, ServerTool, tool_options])
+    integration.new()
+    |> integration.service(Spectre.Action.Planner, Planner, planner_options)
+    |> integration.tool(:interpret, ServerTool, tool_options)
   end
 
   @doc "Registers the closed action catalog for managed GAM execution; grants no authority."

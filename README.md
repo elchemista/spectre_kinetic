@@ -220,15 +220,23 @@ text prompts alongside each topic's own guidance.
 ```heex
 <%= JSON.encode!(@navigation) %>
 If a topic change is necessary, output only ENTER FLOW <id> from choices,
-RESUME FLOW <id> from suspended, or LEAVE FLOW to return one level.
+RESUME FLOW <id> from suspended, or LEAVE FLOW to return to the nearest visible topic.
 If both lists are empty, answer directly. Never combine a move with prose or an action.
 User message: <%= Spectre.Prompt.data(@input.text) %>
 ```
 
 The decoder accepts one bare command such as `ENTER FLOW booking` or one
 Action Language entry such as `<al>RESUME FLOW booking</al>`. IDs are
-case-sensitive. Mixed output returns `{:error, :invalid_flow_control}`.
-Spectre hides stream previews and limits navigation to one move per turn.
+case-sensitive and limited to 255 UTF-8 bytes. Start an ID with a Unicode
+letter, number or underscore. Combining marks and hyphens are also allowed
+after the first character. Copy the exact ID from the menu, for example
+`ENTER FLOW attività`. An inline `al:` in ordinary prose stays public.
+Mixed output returns `{:error, :invalid_flow_control}`.
+
+Spectre removes `<think>` blocks before decoding. A complete command after
+the block is valid. A command split by a block returns
+`{:error, :fragmented_control}`. Entering a suspended topic resumes it.
+Spectre hides stream previews and allows one navigation attempt per turn.
 This example calls the model again after a move to answer with the new
 prompt. A normal reply takes one generation.
 

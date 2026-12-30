@@ -6,6 +6,8 @@ All notable changes to Spectre Kinetic are documented in this file.
 
 - Add `Spectre.Kinetic.Navigation.decode/1` for `ENTER FLOW`, `RESUME FLOW`
   and `LEAVE FLOW`. Reject mixed controls and actions before any planning.
+- Accept Unicode identifiers up to 255 UTF-8 bytes and preserve inline
+  occurrences of `al:` in prose such as Italian contact instructions.
 - Use `navigation: Spectre.Kinetic.Navigation` with Spectre 0.5.4. The
   existing Stack adapter still supports `~> 0.5.0` and the standalone
   library still works without Spectre.

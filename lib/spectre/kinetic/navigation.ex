@@ -14,9 +14,10 @@ defmodule Spectre.Kinetic.Navigation do
     @behaviour Spectre.Flow.Navigation.Decoder
   end
 
-  @target ~r/\A(ENTER|RESUME)\s+FLOW\s+([A-Za-z0-9_][A-Za-z0-9_-]{0,254})\z/
+  @target ~r/\A(ENTER|RESUME)\s+FLOW\s+([\p{L}\p{N}_][\p{L}\p{M}\p{N}_-]*)\z/u
   @leave ~r/\ALEAVE\s+FLOW\z/
-  @control ~r/\b(?:enter|resume|leave)\s+flow\b|<\/?al\b|\bAL:/i
+  # AL: introduces a line. In prose "al:" can be an ordinary preposition.
+  @control ~r/\b(?:enter|resume|leave)\s+flow\b|<\/?al\b|^\s*AL:/im
 
   @doc """
   Decode a complete model response. Mixed or malformed controls are errors.
@@ -50,13 +51,13 @@ defmodule Spectre.Kinetic.Navigation do
   # Trailing prose, a second command or business arguments invalidate it.
   defp control(text) do
     case Regex.run(@target, text, capture: :all_but_first) do
-      ["ENTER", id] ->
+      ["ENTER", id] when byte_size(id) <= 255 ->
         {:navigate, {:enter, id}}
 
-      ["RESUME", id] ->
+      ["RESUME", id] when byte_size(id) <= 255 ->
         {:navigate, {:resume, id}}
 
-      nil ->
+      _ ->
         if Regex.match?(@leave, text),
           do: {:navigate, :leave},
           else: {:error, :invalid_flow_control}

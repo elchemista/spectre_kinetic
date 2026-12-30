@@ -6,8 +6,7 @@ defmodule Spectre.Kinetic.ServerTool do
   prepares candidates; it never executes actions or grants authority.
   """
 
-  @action_config Module.concat(["Spectre", "ActionConfig"])
-  @planning Module.concat(["Spectre", "Server", "Planning"])
+  alias Spectre.Kinetic.Actions
 
   if Code.ensure_loaded?(Spectre.Server.GAM.EffectAdapter) do
     @behaviour Spectre.Server.GAM.EffectAdapter
@@ -19,8 +18,8 @@ defmodule Spectre.Kinetic.ServerTool do
   def execute_effect(name, args, %{effect_config: config, effect_schema_hash: hash}) do
     action = %{name: name, args: args, schema_hash: hash}
 
-    case Spectre.Kinetic.Actions.validate(action, config.options) do
-      :ok -> admitted_result(Spectre.Kinetic.Actions.execute(action, %{}, config.options))
+    case Actions.validate(action, config.options) do
+      :ok -> admitted_result(Actions.execute(action, %{}, config.options))
       {:error, reason} -> {:error, :definitive_no_effect, reason}
     end
   end
@@ -28,7 +27,7 @@ defmodule Spectre.Kinetic.ServerTool do
   @doc "Resolves the loaded action schema after the annotated module has finished compiling."
   @spec effect_schema(atom() | binary(), map()) :: {:ok, binary()} | {:error, term()}
   def effect_schema(name, %{config: config}) do
-    case Spectre.Kinetic.Actions.actions(config.options) do
+    case Actions.actions(config.options) do
       entries when is_list(entries) ->
         case Enum.find(entries, &(&1.name == name)) do
           nil ->
@@ -37,8 +36,7 @@ defmodule Spectre.Kinetic.ServerTool do
           spec ->
             spec_module = Module.concat(["Spectre", "Action", "Spec"])
 
-            normalized =
-              apply(spec_module, :new, [Map.put(spec, :via, config.options[:provider_id])])
+            normalized = spec_module.new(Map.put(spec, :via, config.options[:provider_id]))
 
             {:ok, normalized.schema_hash}
         end
@@ -70,7 +68,9 @@ defmodule Spectre.Kinetic.ServerTool do
 
   def prepare(:interpret, %{planning: false, model_output: text}, %{agent: agent})
       when is_binary(text) do
-    case apply(@action_config, :planner, [agent]) do
+    action_config = Module.concat(["Spectre", "ActionConfig"])
+
+    case action_config.planner(agent) do
       {Spectre.Kinetic.Planner, _opts} -> {:ok, %{text: text}}
       _other -> {:error, :kinetic_planner_required}
     end
@@ -83,7 +83,8 @@ defmodule Spectre.Kinetic.ServerTool do
   def prepare(_operation, _payload, _trusted), do: {:error, :unknown_kinetic_operation}
 
   def invoke(:interpret, %{text: text}, %{service_context: context}) do
-    apply(@planning, :prepare, [text, context])
+    planning = Module.concat(["Spectre", "Server", "Planning"])
+    planning.prepare(text, context)
   end
 
   def project(:interpret, {:ok, %{actions: actions, text: text} = result})

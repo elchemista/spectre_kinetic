@@ -2,7 +2,10 @@ defmodule Spectre.Kinetic.ServerToolTest do
   # The shared Stack fixture publishes to one globally registered probe.
   use ExUnit.Case, async: false
 
-  alias Spectre.Kinetic.ServerTool
+  alias Spectre.Action.Provider
+  alias Spectre.Action.Provider.Mount
+  alias Spectre.Kinetic.{Extension, ServerTool}
+  alias Spectre.Stack.Definition
   alias SpectreKinetic.StackContractStack
 
   defmodule Agent do
@@ -53,7 +56,7 @@ defmodule Spectre.Kinetic.ServerToolTest do
 
   test "registration is cognitive and does not export a fake kinetic function" do
     assert {:ok, installation} =
-             Spectre.Stack.Definition.installation(StackContractStack, :kinetic)
+             Definition.installation(StackContractStack, :kinetic)
 
     %{tools: %{kinetic: helper}, integration: integration} = installation.adapters
     tool = integration.tools.interpret
@@ -208,12 +211,12 @@ defmodule Spectre.Kinetic.ServerToolTest do
           {[mode: :destructive], :destructive}
         ] do
       [{id, adapter, opts}] =
-        Spectre.Kinetic.Extension.action_providers(
+        Extension.action_providers(
           Keyword.put(options, :actions, SpectreKinetic.StackContractActions)
         )
 
-      mount = Spectre.Action.Provider.Mount.new(id, adapter, opts)
-      assert {:ok, [spec]} = Spectre.Action.Provider.actions(mount, :planner)
+      mount = Mount.new(id, adapter, opts)
+      assert {:ok, [spec]} = Provider.actions(mount, :planner)
       assert spec.mode == expected
     end
   end

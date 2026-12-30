@@ -9,6 +9,9 @@ defmodule Spectre.Kinetic.NavigationTest do
           {"ENTER FLOW booking", {:enter, "booking"}},
           {"RESUME FLOW booking_2", {:resume, "booking_2"}},
           {"ENTER FLOW Lake-Tours", {:enter, "Lake-Tours"}},
+          {"ENTER FLOW attività", {:enter, "attività"}},
+          {"RESUME FLOW 湖_1", {:resume, "湖_1"}},
+          {"RESUME FLOW cafe\u0301", {:resume, "cafe\u0301"}},
           {"LEAVE FLOW", :leave}
         ],
         wrapper <- [
@@ -22,6 +25,21 @@ defmodule Spectre.Kinetic.NavigationTest do
 
     assert :reply = Navigation.decode("Can I book a trip for eight?")
     assert :reply = Navigation.decode("You can leave the boat at the pier.")
+    id = String.duplicate("à", 127) <> "a"
+    assert {:navigate, {:enter, ^id}} = Navigation.decode("ENTER FLOW " <> id)
+  end
+
+  test "an Italian preposition in prose is not an AL marker" do
+    for text <- [
+          "Puoi contattarci al: 12345",
+          "CHIAMACI AL: 02 1234567",
+          "Rivolgiti ad Al: ti aiuterà."
+        ] do
+      assert :reply = Navigation.decode(text)
+    end
+
+    assert {:error, :invalid_flow_control} = Navigation.decode("Testo\nAL: LEAVE FLOW")
+    assert {:error, :invalid_flow_control} = Navigation.decode("Testo AL: ENTER FLOW booking")
   end
 
   test "no partial, mixed or action-bearing response can navigate or become a public reply" do
@@ -31,6 +49,7 @@ defmodule Spectre.Kinetic.NavigationTest do
           "LEAVE FLOW booking",
           "ENTER FLOW ../booking",
           "ENTER FLOW " <> String.duplicate("x", 256),
+          "ENTER FLOW " <> String.duplicate("à", 128),
           "ENTER FLOW booking\nLEAVE FLOW",
           "ENTER FLOW booking passenger=8",
           "Try ENTER FLOW booking",
@@ -81,7 +100,11 @@ if Code.ensure_loaded?(Spectre.Flow.Navigation.Decoder) do
 
     defmodule Model do
       @controls [
-        {"Book a boat", "<al>ENTER FLOW booking</al>"},
+        {"Activities", "<al>ENTER FLOW attività</al>"},
+        {"Phone", "Puoi contattarci al: 12345"},
+        {"Book a boat", "<think>Compare options</think><al>ENTER FLOW booking</al>"},
+        {"Split", "ENTER FLOW book<think>x</think>ing"},
+        {"Orphan", "ENTER FLOW booking</think>Welcome."},
         {"Dogs?", "ENTER FLOW policies"},
         {"Continue", "AL: RESUME FLOW booking"},
         {"Finish", "LEAVE FLOW"},
@@ -106,6 +129,7 @@ if Code.ensure_loaded?(Spectre.Flow.Navigation.Decoder) do
       defp answer("booking " <> _), do: {:ok, "Which date?"}
       defp answer("policies " <> _), do: {:ok, "Dogs are welcome."}
       defp answer("chat " <> _), do: {:ok, "Anything else?"}
+      defp answer("activities " <> _), do: {:ok, "Which tour?"}
     end
 
     defmodule Agent do
@@ -120,11 +144,15 @@ if Code.ensure_loaded?(Spectre.Flow.Navigation.Decoder) do
       flow :policies, navigation: [description: "Pets", prompt: :policies, mode: :push] do
         on(:pets)
       end
+
+      flow :attività, navigation: [description: "Tours", prompt: :activities] do
+        on(:tours)
+      end
     end
 
     @tag :tmp_dir
     test "an installed planner gets no proposals when controls change topics", %{tmp_dir: dir} do
-      for prompt <- ~w(chat booking policies) do
+      for prompt <- ~w(chat booking policies activities) do
         File.write!(
           Path.join(dir, prompt <> ".text.heex"),
           "#{prompt} <%= JSON.encode!(@navigation) %> <%= Spectre.Prompt.data(@input.text) %>"
@@ -135,6 +163,10 @@ if Code.ensure_loaded?(Spectre.Flow.Navigation.Decoder) do
 
       for {input, reply, active, stack} <- [
             {"Hello", "Hello!", :chat, []},
+            {"Orphan", "Welcome.", :chat, []},
+            {"Split", ":fragmented_control", :chat, []},
+            {"Phone", "Puoi contattarci al: 12345", :chat, []},
+            {"Activities", "Which tour?", :attività, [:chat]},
             {"Book a boat", "Which date?", :booking, [:chat]},
             {"Dogs?", "Dogs are welcome.", :policies, [:chat, :booking]},
             {"Continue", "Which date?", :booking, [:chat]},
