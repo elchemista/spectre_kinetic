@@ -7,6 +7,13 @@ application. Add Kinetic from GitHub to use these APIs on their own.
 {:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.1"}
 ```
 
+Mix compiles the Action Language parser with the dependency. Call
+`SpectreKinetic.parse_al/1` directly, even if parsing is the only feature you
+use. When switching from a source-only checkout to the full dependency, remove
+`deps/spectre_kinetic/lib/llm/parser.ex` and `deps/spectre_kinetic/lib/llm/parser`
+from the application's `elixirc_paths`. Including those paths compiles
+`SpectreKinetic.Parser` and its helpers twice.
+
 To use AgentServer and GAM, follow the
 [Spectre integration](../README.md#optional-spectre-integration).
 
