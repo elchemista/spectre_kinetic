@@ -8,14 +8,14 @@ Applications can also install the optional adapter in Spectre core 0.5.
 
 For the [navigation decoder in 0.2.2](#conversational-flow-navigation), use
 Spectre 0.5.4 from Hex and the Kinetic 0.2.2 checkout. The installation
-examples below use the Kinetic 0.2.1 tag.
+examples below use the Kinetic 0.2.2 tag.
 
 ## Standalone installation
 
-Add Kinetic from the GitHub tag `0.2.1` to your dependencies.
+Add Kinetic from the GitHub tag `0.2.2` to your dependencies.
 
 ```elixir
-{:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.1"}
+{:spectre_kinetic, github: "elchemista/spectre_kinetic", tag: "0.2.2"}
 ```
 
 Parse Action Language directly from your application.
